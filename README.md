@@ -1,271 +1,131 @@
 # Homework
 
-## Topic 8: Iterative Array Methods
+## Topic 10: OOP (Object-Oriented Programming). Classes
 
 ---
 
-## Task 1: User Names
+## Task 1: User Account
 
 Work on this task in the file `task-1.js`.
 
-Write an arrow function `getUserNames(users)` that takes one parameter `users` — an array of user objects.
+Before being fired, a developer broke the source code for managing user accounts in our food delivery service. Your task is to refactor the methods of the `customer` object by adding missing `this` references when accessing object properties.
 
-The function should return an array of all user names (the `name` property) from the `users` array.
-
-Use the code below after your function declaration to verify that it works correctly. The results of the function calls will be printed to the console.
+Use the starter code below. After defining the object, we added method calls. The results are printed to the console. Do NOT change them.
 
 ```js
-console.log(
-  getUserNames([
-    {
-      name: "Moore Hensley",
-      email: "moorehensley@indexia.com",
-      balance: 2811
-    },
-    {
-      name: "Sharlene Bush",
-      email: "sharlenebush@tubesys.com",
-      balance: 3821
-    },
-    {
-      name: "Ross Vazquez",
-      email: "rossvazquez@xinware.com",
-      balance: 3793
-    },
-    {
-      name: "Elma Head",
-      email: "elmahead@omatom.com",
-      balance: 2278
-    },
-    {
-      name: "Carey Barr",
-      email: "careybarr@nurali.com",
-      balance: 3951
-    },
-    {
-      name: "Blackburn Dotson",
-      email: "blackburndotson@furnigeer.com",
-      balance: 1498
-    },
-    {
-      name: "Sheree Anthony",
-      email: "shereeanthony@kog.com",
-      balance: 2764
-    },
-  ])
-); // ["Moore Hensley", "Sharlene Bush", "Ross Vazquez", "Elma Head", "Carey Barr", "Blackburn Dotson", "Sheree Anthony"]
+const customer = {
+  username: "Mango",
+  balance: 24000,
+  discount: 0.1,
+  orders: ["Burger", "Pizza", "Salad"],
+
+  getBalance() {
+    return balance;
+  },
+  getDiscount() {
+    return discount;
+  },
+  setDiscount(value) {
+    discount = value;
+  },
+  getOrders() {
+    return orders;
+  },
+  addOrder(cost, order) {
+    balance -= cost - cost * discount;
+    orders.push(order);
+  },
+};
 ```
 
-Leave this code for mentor review.
+### Expected behavior:
+
+```js
+customer.setDiscount(0.15);
+console.log(customer.getDiscount()); // 0.15
+customer.addOrder(5000, "Steak");
+console.log(customer.getBalance()); // 19750
+console.log(customer.getOrders()); // ["Burger", "Pizza", "Salad", "Steak"]
+```
 
 ### Mentor checklist:
 
-* The variable `getUserNames` is declared
-* `getUserNames` is assigned an arrow function with parameter `(users)`
-* The `map()` method is used to iterate over `users`
-* The function returns the correct array of names
-* The function works correctly with valid random inputs
+* `customer` object is declared correctly
+* Methods use `this` correctly
+* `getDiscount()` returns current discount
+* `setDiscount()` updates discount
+* `getBalance()` returns current balance
+* `getOrders()` returns orders array
+* `addOrder()` updates balance and orders
 
 ---
 
-## Task 2: Users with a Friend
+## Task 2: Storage
 
 Work on this task in the file `task-2.js`.
 
-Write an arrow function `getUsersWithFriend(users, friendName)` that takes two parameters:
+Create a class `Storage` for managing a warehouse inventory. The class takes one argument — an initial array of items, stored in a **private property** `items`.
 
-* `users` — an array of user objects
-* `friendName` — the name of a friend to search for
+### Methods:
 
-The function should return an array of all users who have a friend with the name `friendName`.
-Each user's friends are stored in the `friends` property.
+* `getItems()` — returns the current items
+* `addItem(newItem)` — adds a new item
+* `removeItem(itemToRemove)` — removes an item
 
-If no users have such a friend, return an empty array.
-
-### Tips:
-
-* Use the `filter()` method to create a new array with matching elements
-* Use the `includes()` method to check if `friends` contains `friendName`
-
-Use the code below to test your function:
+### Example:
 
 ```js
-const allUsers = [
-  {
-    name: "Moore Hensley",
-    friends: ["Sharron Pace"]
-  },
-  {
-    name: "Sharlene Bush",
-    friends: ["Briana Decker", "Sharron Pace"]
-  },
-  {
-    name: "Ross Vazquez",
-    friends: ["Marilyn Mcintosh", "Padilla Garrison", "Naomi Buckner"]
-  },
-  {
-    name: "Elma Head",
-    friends: ["Goldie Gentry", "Aisha Tran"]
-  },
-  {
-    name: "Carey Barr",
-    friends: ["Jordan Sampson", "Eddie Strong"]
-  },
-  {
-    name: "Blackburn Dotson",
-    friends: ["Jacklyn Lucas", "Linda Chapman"]
-  },
-  {
-    name: "Sheree Anthony",
-    friends: ["Goldie Gentry", "Briana Decker"]
-  }
-];
-
-console.log(getUsersWithFriend(allUsers, "Briana Decker"));
-console.log(getUsersWithFriend(allUsers, "Goldie Gentry"));
-console.log(getUsersWithFriend(allUsers, "Adrian Cross")); // []
+const storage = new Storage(["Nanitoids", "Prolonger", "Antigravitator"]);
+console.log(storage.getItems());
+storage.addItem("Droid");
+console.log(storage.getItems());
+storage.removeItem("Prolonger");
+console.log(storage.getItems());
 ```
-
-Leave this code for mentor review.
 
 ### Mentor checklist:
 
-* The variable `getUsersWithFriend` is declared
-* It is an arrow function with parameters `(users, friendName)`
-* The `filter()` method is used
-* Returns correct users for "Briana Decker" and "Goldie Gentry"
-* Returns an empty array when no matches are found
-* Works correctly with valid random inputs
+* Class `Storage` is declared
+* Methods: `getItems`, `addItem`, `removeItem`
+* `items` is a private property
+* Methods correctly modify and return private data
+* No public `items` property exists
 
 ---
 
-## Task 3: Sort by Number of Friends
+## Task 3: String Builder
 
 Work on this task in the file `task-3.js`.
 
-Write an arrow function `sortByDescendingFriendCount(users)` that takes one parameter `users` — an array of user objects.
+Create a class `StringBuilder` that takes one argument `initialValue` and stores it in a private property `value`.
 
-The function should return a new array of users sorted in descending order by the number of their friends (`friends` property).
+### Methods:
 
-Use the code below to test your function:
+* `getValue()` — returns current value
+* `padEnd(str)` — adds string to the end
+* `padStart(str)` — adds string to the beginning
+* `padBoth(str)` — adds string to both sides
+
+### Example:
 
 ```js
-console.log(
-  sortByDescendingFriendCount([
-    {
-      name: "Moore Hensley",
-      friends: ["Sharron Pace"],
-      gender: "male"
-    },
-    {
-      name: "Sharlene Bush",
-      friends: ["Briana Decker", "Sharron Pace"],
-      gender: "female"
-    },
-    {
-      name: "Ross Vazquez",
-      friends: ["Marilyn Mcintosh", "Padilla Garrison", "Naomi Buckner"],
-      gender: "male"
-    },
-    {
-      name: "Elma Head",
-      friends: ["Goldie Gentry", "Aisha Tran"],
-      gender: "female"
-    },
-    {
-      name: "Carey Barr",
-      friends: ["Jordan Sampson", "Eddie Strong"],
-      gender: "male"
-    },
-    {
-      name: "Blackburn Dotson",
-      friends: ["Jacklyn Lucas", "Linda Chapman"],
-      gender: "male"
-    },
-    {
-      name: "Sheree Anthony",
-      friends: ["Goldie Gentry", "Briana Decker"],
-      gender: "female"
-    }
-  ])
-);
+const builder = new StringBuilder(".");
+console.log(builder.getValue()); // "."
+builder.padStart("^");
+console.log(builder.getValue()); // "^."
+builder.padEnd("^");
+console.log(builder.getValue()); // "^.^"
+builder.padBoth("=");
+console.log(builder.getValue()); // "=^.^="
 ```
-
-Leave this code for mentor review.
 
 ### Mentor checklist:
 
-* The variable `sortByDescendingFriendCount` is declared
-* It is an arrow function with parameter `(users)`
-* The `toSorted()` method is used
-* Returns a new array sorted by descending number of friends
-* Works correctly with valid random inputs
+* Class `StringBuilder` is declared
+* `value` is a private property
+* `getValue()` returns current value
+* `padStart`, `padEnd`, `padBoth` modify private value
+* Object has no public `value` property
+* All string operations work correctly
 
----
-
-## Task 4: Total Balance
-
-Write an arrow function `getTotalBalanceByGender(users, gender)` that takes two parameters:
-
-* `users` — an array of user objects
-* `gender` — a string representing gender
-
-The function should use a chain of methods and return the total balance (`balance` property) of users whose `gender` matches the given parameter.
-
-Use the code below to test your function:
-
-```js
-const clients = [
-  {
-    name: "Moore Hensley",
-    gender: "male",
-    balance: 2811
-  },
-  {
-    name: "Sharlene Bush",
-    gender: "female",
-    balance: 3821
-  },
-  {
-    name: "Ross Vazquez",
-    gender: "male",
-    balance: 3793
-  },
-  {
-    name: "Elma Head",
-    gender: "female",
-    balance: 2278
-  },
-  {
-    name: "Carey Barr",
-    gender: "male",
-    balance: 3951
-  },
-  {
-    name: "Blackburn Dotson",
-    gender: "male",
-    balance: 1498
-  },
-  {
-    name: "Sheree Anthony",
-    gender: "female",
-    balance: 2764
-  }
-];
-
-console.log(getTotalBalanceByGender(clients, "male")); // 12053
-console.log(getTotalBalanceByGender(clients, "female")); // 8863
-```
-
-Leave this code for mentor review.
-
-### Mentor checklist:
-
-* The variable `getTotalBalanceByGender` is declared
-* It is an arrow function with parameters `(users, gender)`
-* A correct method chain is used
-* The `users` array is not modified
-* Returns `12053` for "male"
-* Returns `8863` for "female"
-* Works correctly with valid random inputs
 
